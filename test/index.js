@@ -81,3 +81,18 @@ test('coordinates', function(t) {
 
     t.end();
 });
+
+test('reading coordinates keeps the original features intact', function(t) {
+    var collection = {
+        type: 'FeatureCollection',
+        features: [{
+            type: 'Feature',
+            properties: {name: 'route'},
+            geometry: {type: 'MultiPoint', coordinates: [[1, 2], [3, 4]]}
+        }]
+    };
+    t.deepEqual(geojsonCoords(collection), [[1, 2], [3, 4]]);
+    t.equal(collection.features.length, 1);
+    t.equal(collection.features[0].geometry.type, 'MultiPoint');
+    t.end();
+});
