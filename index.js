@@ -6,11 +6,15 @@ if (!(geojsonFlatten instanceof Function)) geojsonFlatten = geojsonFlatten.defau
 
 module.exports = function(_) {
     if (!_) return [];
-    var normalized = geojsonFlatten(geojsonNormalize(_)),
+    var normalized = geojsonNormalize(_),
         coordinates = [];
     normalized.features.forEach(function(feature) {
         if (!feature.geometry) return;
-        coordinates = coordinates.concat(flatten(feature.geometry.coordinates));
+        geojsonFlatten(feature.geometry).forEach(function(geometry) {
+            flatten(geometry.coordinates).forEach(function(position) {
+                coordinates.push(position);
+            });
+        });
     });
     return coordinates;
 };
